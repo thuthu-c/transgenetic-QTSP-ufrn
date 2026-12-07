@@ -117,10 +117,9 @@ std::vector<int> HGA::run(Graph& graphInput) {
     int iterationsWithoutImprovement = 0;
     int itMax = maxEvaluations / 10; // Gatilho de estagnação
 
-    // 3. Loop Principal Único (Cada passagem é uma iteração/geração de 1 filho)
     while (numEvaluations < maxEvaluations) {
         
-        // Avalia a população AQUI DENTRO para evitar ponteiros fantasmas
+        
         std::vector<std::pair<int, Individual*>> evaluatedPopulation = evaluatePopulation(population);
 
         // Seleção
@@ -181,21 +180,21 @@ std::vector<int> HGA::run(Graph& graphInput) {
         }
  
 
-        // 9. Fase de Gerenciamento - Gatilho 2: Estagnação
+        
         if (iterationsWithoutImprovement >= itMax) {
             
             individualCostRank();
             individualDiversityRank();
             auto currentEval = evaluatePopulation(population);
 
-            int numToKeep = populationSize / 3; // Mantém ~33% melhores
+            int numToKeep = populationSize / 3; 
 
             std::vector<Individual> newPopulation;
             for (int i = 0; i < numToKeep; i++) {
                 newPopulation.push_back(*(currentEval[i].second));
             }
 
-            population = newPopulation; // Substitui pela elite
+            population = newPopulation; 
 
             // Preenche o resto com novos indivíduos (respeitando limite de avaliações)
             while (population.size() < populationSize && numEvaluations < maxEvaluations) {

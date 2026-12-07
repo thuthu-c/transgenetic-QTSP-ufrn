@@ -11,6 +11,8 @@
 #include <utility>
 #include "../../include/helpers/random.h"
 
+const int stepsValueLimit = 10000;
+const int plasmidsToBeChoosen = 3; 
 
 TransQTSPV5::TransQTSPV5(int maxEvaluations, int populationSize, double probT, double stepProb, double plasmidSize, int plasmidBank, double plasmidMin, double plasmidMax) 
     : RemTransp(maxEvaluations, populationSize, probT, stepProb, plasmidSize, plasmidBank)
@@ -152,7 +154,7 @@ std::vector<int> TransQTSPV5::run(Graph& graphInput){
             if (numEvaluation >= step) {
            
                 ajustarProbsEAtualizarGIR();
-                if(step > 10000){ 
+                if(step > stepsValueLimit){ 
                     step -= variacaoSteps;
              
                 } 
@@ -174,7 +176,7 @@ std::vector<int> TransQTSPV5::run(Graph& graphInput){
 
                 long long int best_candidate_cost = LLONG_MAX;
                 std::vector<int> best_candidate_solution;
-                // 
+                    // 
                     // for(auto b : p.tour) std::cout<< b << " ";
                     // std::cout<<std::endl;
                     // std::cout<< "o custo eh " << current_cost << std::endl; 
@@ -185,7 +187,7 @@ std::vector<int> TransQTSPV5::run(Graph& graphInput){
 
            
 
-                 for(auto i{0}; i < 3; ++i){
+                 for(auto i{0}; i < plasmidsToBeChoosen; ++i){
 
                      int randIndex = distribution(engine) % bankSize;
            
